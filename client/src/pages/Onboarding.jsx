@@ -39,7 +39,7 @@ const Onboarding = () => {
                 return;
             }
 
-            await axios.post('http://localhost:5000/api/profile', profileData, {
+            await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/profile`, profileData, {
                 headers: { 'x-auth-token': token }
             });
 

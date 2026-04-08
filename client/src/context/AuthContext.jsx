@@ -68,7 +68,7 @@ export const AuthProvider = ({ children }) => {
         }
 
         try {
-            const res = await axios.get('http://localhost:5000/api/auth/user');
+            const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/user`);
             dispatch({ type: 'USER_LOADED', payload: res.data });
         } catch (err) {
             console.error("Load user failed", err);
@@ -80,7 +80,7 @@ export const AuthProvider = ({ children }) => {
     const register = async formData => {
         console.log("Registering user...", formData);
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/register', formData);
+            const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, formData);
             console.log("Register success", res.data);
             dispatch({ type: 'REGISTER_SUCCESS', payload: res.data });
             // loadUser(); // No longer needed immediately as backend returns user
@@ -95,7 +95,7 @@ export const AuthProvider = ({ children }) => {
     const login = async formData => {
         console.log("Logging in user...");
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/login', formData);
+            const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/login`, formData);
             console.log("Login success", res.data);
             dispatch({ type: 'LOGIN_SUCCESS', payload: res.data });
             // loadUser(); // No longer needed immediately

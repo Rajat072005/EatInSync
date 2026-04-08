@@ -24,7 +24,7 @@ const Profile = () => {
                 const token = localStorage.getItem('token');
                 if(!token) return setLocation('/auth');
 
-                const res = await axios.get('http://localhost:5000/api/profile', {
+                const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/profile`, {
                     headers: { 'x-auth-token': token }
                 });
 
@@ -62,7 +62,7 @@ const Profile = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/api/profile', profileData, {
+            await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/profile`, profileData, {
                 headers: { 'x-auth-token': token }
             });
             alert("Profile Updated Successfully!");
