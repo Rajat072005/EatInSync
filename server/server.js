@@ -12,7 +12,8 @@ app.use(express.json());
 app.use(cors({
     origin: ['https://eat-in-sync.vercel.app', 'http://localhost:5173'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'x-auth-token']
+    allowedHeaders: ['Content-Type', 'x-auth-token'],
+    credentials: true
 }));
 
 // Database Connection
