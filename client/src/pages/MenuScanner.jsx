@@ -76,7 +76,7 @@ const MenuScanner = () => {
         try {
             // Using localhost:5000 as inferred from backend usage. 
             // In production, this should be relative or env var.
-            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const API_URL = import.meta.env.VITE_API_URL || 'https://eatinsync.onrender.com';
 
             const res = await axios.post(`${API_URL}/api/v1/scan-menu`, formData, {
                 headers: {

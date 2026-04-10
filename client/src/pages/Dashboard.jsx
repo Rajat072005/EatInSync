@@ -196,7 +196,7 @@ const Dashboard = () => {
       try {
         const token = localStorage.getItem('token');
         // This endpoint is now LOCAL-ONLY (0 Tokens)
-        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/analyze/suggestions?q=${debouncedQuery}`, {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'https://eatinsync.onrender.com'}/api/analyze/suggestions?q=${debouncedQuery}`, {
           headers: { 'x-auth-token': token }
         });
         setKeywordSuggestions(res.data || []);
@@ -229,7 +229,7 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem('token');
 
-      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/analyze/search?q=${encodeURIComponent(searchQuery)}&page=${pageIdx}&limit=8`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'https://eatinsync.onrender.com'}/api/analyze/search?q=${encodeURIComponent(searchQuery)}&page=${pageIdx}&limit=8`, {
         headers: { 'x-auth-token': token }
       });
 
@@ -301,7 +301,7 @@ const Dashboard = () => {
     setAnalysis(null);
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/analyze`, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'https://eatinsync.onrender.com'}/api/analyze`, {
         recipeId: dish.Recipe_id || dish.id,
         dishName: dish.Recipe_title || dish.title,
         ingredients: dish.ingredients
@@ -872,7 +872,7 @@ const Dashboard = () => {
   async function LogReaction(dishName, reaction) {
     try {
       const token = localStorage.getItem('token');
-      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/log-reaction`, { dishName, reaction }, { headers: { 'x-auth-token': token } });
+      await axios.post(`${import.meta.env.VITE_API_URL || 'https://eatinsync.onrender.com'}/api/log-reaction`, { dishName, reaction }, { headers: { 'x-auth-token': token } });
       alert("Feedback saved! We'll use this to improve your scores.");
     } catch (e) {
       console.error(e);
